@@ -20,6 +20,7 @@
     <Setter Property="assists:SelectionControlAssist.Size" Value="36" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="ClipToBounds" Value="False" />
+    <Setter Property="Padding" Value="4,0,0,0" />
     <Setter Property="KnobTransitions">
       <Transitions>
         <DoubleTransition
@@ -84,9 +85,9 @@
             </Viewbox>
 
             <ContentPresenter Name="PART_ContentPresenter"
+                              Margin="{TemplateBinding Padding}"
                               Content="{TemplateBinding Content}"
                               ContentTemplate="{TemplateBinding ContentTemplate}"
-
                               HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                               VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
           </DockPanel>
@@ -162,6 +163,9 @@
 
     <Style Selector="^.LeftHeader /template/ DockPanel#PART_RootPanel > Viewbox">
       <Setter Property="DockPanel.Dock" Value="Right" />
+    </Style>
+    <Style Selector="^.LeftHeader /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Margin" Value="0,0,4,0" />
     </Style>
 
     <!-- Accent variant -->
