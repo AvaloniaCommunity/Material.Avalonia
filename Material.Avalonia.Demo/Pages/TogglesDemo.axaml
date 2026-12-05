@@ -30,6 +30,12 @@
       <showMeTheXaml:XamlDisplay UniqueId="RegularToggles3">
         <ToggleSwitch Content="Accent color" IsChecked="True" Classes="accent" />
       </showMeTheXaml:XamlDisplay>
+      <showMeTheXaml:XamlDisplay UniqueId="ToggleSwitchContent0">
+        <ToggleSwitch Content="Pinned"
+                      OnContent="{avalonia:MaterialIconExt Pin}"
+                      OffContent="{avalonia:MaterialIconExt PinOff}"
+                      IsChecked="True" />
+      </showMeTheXaml:XamlDisplay>
     </StackPanel>
 
     <TextBlock Classes="Headline6 Subheadline2" Text="Regular toggles (Left content alignmented)" />
