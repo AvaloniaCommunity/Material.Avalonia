@@ -32,7 +32,7 @@
       <Color x:Key="MaterialTextAreaBorderColor">#BC000000</Color>
       <Color x:Key="MaterialTextAreaInactiveBorderColor">#0F000000</Color>
       <Color x:Key="MaterialDataGridRowHoverBackgroundColor">#0A000000</Color>
-      
+
       <Color x:Key="MaterialHyperlinkColor">#FF1F50D0</Color>
       <Color x:Key="MaterialHyperlinkVisitedColor">#FF681DA8</Color>
 
@@ -80,14 +80,19 @@
                        Color="{StaticResource MaterialTextAreaInactiveBorderColor}" />
       <SolidColorBrush x:Key="MaterialDataGridRowHoverBackgroundBrush"
                        Color="{StaticResource MaterialDataGridRowHoverBackgroundColor}" />
-      
+
       <SolidColorBrush x:Key="MaterialHyperlinkBrush"
-                       Color="{StaticResource MaterialHyperlinkColor}"/>
+                       Color="{StaticResource MaterialHyperlinkColor}" />
       <SolidColorBrush x:Key="MaterialHyperlinkVisitedBrush"
-                       Color="{StaticResource MaterialHyperlinkVisitedColor}"/>
+                       Color="{StaticResource MaterialHyperlinkVisitedColor}" />
 
       <SolidColorBrush x:Key="MaterialCaptionButtonBackground" Color="{StaticResource MaterialCaptionButtonBackgroundColor}" />
       <SolidColorBrush x:Key="MaterialCaptionButtonBorderBrush" Color="{StaticResource MaterialCaptionButtonBorderBrushColor}" />
+      <SolidColorBrush x:Key="MaterialToggleSwitchTrackOffBrush" Color="#61000000" />
+      <SolidColorBrush x:Key="MaterialToggleSwitchThumbOffBrush" Color="#FFFAFAFA" />
+      <SolidColorBrush x:Key="MaterialToggleSwitchTrackDisabledBrush" Color="#1F000000" />
+      <SolidColorBrush x:Key="MaterialToggleSwitchThumbDisabledBrush" Color="#FFBDBDBD" />
+      <SolidColorBrush x:Key="MaterialToggleSwitchOffContentBrush" Color="#DD000000" />
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="{x:Static themes:Theme.MaterialDark}">
@@ -120,7 +125,7 @@
       <Color x:Key="MaterialTextAreaBorderColor">#BCFFFFFF</Color>
       <Color x:Key="MaterialTextAreaInactiveBorderColor">#1AFFFFFF</Color>
       <Color x:Key="MaterialDataGridRowHoverBackgroundColor">#14FFFFFF</Color>
-      
+
       <Color x:Key="MaterialHyperlinkColor">#FF7EAAFF</Color>
       <Color x:Key="MaterialHyperlinkVisitedColor">#FFD19EFA</Color>
 
@@ -168,14 +173,19 @@
                        Color="{StaticResource MaterialTextAreaInactiveBorderColor}" />
       <SolidColorBrush x:Key="MaterialDataGridRowHoverBackgroundBrush"
                        Color="{StaticResource MaterialDataGridRowHoverBackgroundColor}" />
-      
+
       <SolidColorBrush x:Key="MaterialHyperlinkBrush"
-                       Color="{StaticResource MaterialHyperlinkColor}"/>
+                       Color="{StaticResource MaterialHyperlinkColor}" />
       <SolidColorBrush x:Key="MaterialHyperlinkVisitedBrush"
-                       Color="{StaticResource MaterialHyperlinkVisitedColor}"/>
+                       Color="{StaticResource MaterialHyperlinkVisitedColor}" />
 
       <SolidColorBrush x:Key="MaterialCaptionButtonBackground" Color="{StaticResource MaterialCaptionButtonBackgroundColor}" />
       <SolidColorBrush x:Key="MaterialCaptionButtonBorderBrush" Color="{StaticResource MaterialCaptionButtonBorderBrushColor}" />
+      <SolidColorBrush x:Key="MaterialToggleSwitchTrackOffBrush" Color="#4DFFFFFF" />
+      <SolidColorBrush x:Key="MaterialToggleSwitchThumbOffBrush" Color="#FFBDBDBD" />
+      <SolidColorBrush x:Key="MaterialToggleSwitchTrackDisabledBrush" Color="#1AFFFFFF" />
+      <SolidColorBrush x:Key="MaterialToggleSwitchThumbDisabledBrush" Color="#FF424242" />
+      <SolidColorBrush x:Key="MaterialToggleSwitchOffContentBrush" Color="#FF303030" />
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 
@@ -186,7 +196,7 @@
   <Color x:Key="MaterialDarkSeparatorBackgroundColor">#1F000000</Color>
   <Color x:Key="MaterialLightSeparatorBackgroundColor">#1FFFFFFF</Color>
   <Color x:Key="MaterialValidationErrorForegroundColor">#000000</Color>
-  
+
 
   <SolidColorBrush x:Key="MaterialLightBackgroundBrush" Color="{StaticResource MaterialLightBackgroundColor}" />
   <SolidColorBrush x:Key="MaterialLightForegroundBrush" Color="{StaticResource MaterialLightForegroundColor}" />
