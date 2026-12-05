@@ -11,11 +11,11 @@
     <Setter Property="assists:ToggleSwitchAssist.SwitchTrackOnBackground"
             Value="{DynamicResource MaterialPrimaryLightBrush}" />
     <Setter Property="assists:ToggleSwitchAssist.SwitchTrackOffBackground"
-            Value="Black" />
+            Value="{DynamicResource MaterialToggleSwitchTrackOffBrush}" />
     <Setter Property="assists:ToggleSwitchAssist.SwitchThumbOnBackground"
             Value="{DynamicResource MaterialPrimaryMidBrush}" />
     <Setter Property="assists:ToggleSwitchAssist.SwitchThumbOffBackground"
-            Value="{DynamicResource MaterialBodyBrush}" />
+            Value="{DynamicResource MaterialToggleSwitchThumbOffBrush}" />
     <Setter Property="assists:ShadowAssist.ShadowDepth" Value="Depth1" />
     <Setter Property="assists:SelectionControlAssist.Size" Value="36" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -46,7 +46,7 @@
                 <Border Name="PART_TrackSwitch"
                         Width="36"
                         Height="14"
-                        Opacity="0.26"
+                        Opacity="1"
                         CornerRadius="7"
                         HorizontalAlignment="Stretch"
                         VerticalAlignment="Stretch" />
@@ -121,7 +121,10 @@
     </Style>
 
     <Style Selector="^ /template/ ContentPresenter#OffContentPresenter">
-      <Setter Property="TextElement.Foreground" Value="{DynamicResource MaterialPaperBrush}" />
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource MaterialToggleSwitchOffContentBrush}" />
+    </Style>
+    <Style Selector="^ /template/ ContentPresenter#OffContentPresenter > Control">
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource MaterialToggleSwitchOffContentBrush}" />
     </Style>
 
     <Style Selector="^ /template/ Border#Thumb">
@@ -157,6 +160,7 @@
       <Setter Property="Background"
               Value="{Binding RelativeSource={RelativeSource TemplatedParent},
                     Path=(assists:ToggleSwitchAssist.SwitchTrackOnBackground)}" />
+      <Setter Property="Opacity" Value="0.5" />
     </Style>
 
     <!-- Left-right handle variant -->
@@ -177,10 +181,27 @@
               Value="{DynamicResource MaterialSecondaryMidBrush}" />
     </Style>
 
-    <!-- On disabled state -->
+    <!-- Disabled state -->
 
-    <Style Selector="^:disabled /template/ Border#PART_RootBorder">
-      <Setter Property="Opacity" Value="0.23" />
+    <Style Selector="^:disabled /template/ Border#Thumb">
+      <Setter Property="Background" Value="{DynamicResource MaterialToggleSwitchThumbDisabledBrush}" />
+    </Style>
+
+    <Style Selector="^:disabled /template/ Border#PART_TrackSwitch">
+      <Setter Property="Background" Value="{DynamicResource MaterialToggleSwitchTrackDisabledBrush}" />
+    </Style>
+
+    <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource MaterialBodyLightBrush}" />
+    </Style>
+
+    <Style Selector="^:disabled /template/ ContentPresenter#OffContentPresenter,
+                     ^:disabled /template/ ContentPresenter#OnContentPresenter">
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource MaterialBodyBrush}" />
+    </Style>
+    <Style Selector="^:disabled /template/ ContentPresenter#OffContentPresenter > Control,
+                     ^:disabled /template/ ContentPresenter#OnContentPresenter > Control">
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource MaterialBodyBrush}" />
     </Style>
 
     <!-- Another fix -->
@@ -213,6 +234,9 @@
       <Setter Property="Fill"
               Value="{Binding RelativeSource={RelativeSource TemplatedParent},
                     Path=(assists:ToggleSwitchAssist.SwitchThumbOnBackground)}" />
+    </Style>
+    <Style Selector="^:disabled /template/ Ellipse#RippleThumb">
+      <Setter Property="Opacity" Value="0" />
     </Style>
   </ControlTheme>
 
