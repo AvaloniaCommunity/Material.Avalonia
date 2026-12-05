@@ -146,6 +146,9 @@
       <Setter Property="Foreground" Value="{DynamicResource MaterialPrimaryDarkBrush}" />
     </Style>
 
+    <Style Selector="^:disabled">
+      <Setter Property="Foreground" Value="{DynamicResource MaterialBodyBrush}" />
+    </Style>
     <Style Selector="^.icon">
       <Setter Property="Padding" Value="12" />
       <Setter Property="CornerRadius" Value="24" />
