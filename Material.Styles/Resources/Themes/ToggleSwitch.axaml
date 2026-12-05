@@ -213,9 +213,7 @@
     <!-- Ripple effect -->
     <Style Selector="^ /template/ Ellipse#RippleThumb">
       <Setter Property="Opacity" Value="0" />
-      <Setter Property="Fill"
-              Value="{Binding RelativeSource={RelativeSource TemplatedParent},
-                    Path=(assists:ToggleSwitchAssist.SwitchThumbOffBackground)}" />
+      <Setter Property="Fill" Value="{DynamicResource MaterialBodyBrush}" />
     </Style>
 
     <Style Selector="^:pointerover /template/ Ellipse#RippleThumb">
