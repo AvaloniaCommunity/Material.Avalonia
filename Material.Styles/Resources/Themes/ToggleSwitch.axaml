@@ -29,6 +29,7 @@
       </Transitions>
     </Setter>
     <Setter Property="OffContent" Value="{x:Null}" />
+    <Setter Property="OnContent" Value="{x:Null}" />
     <Setter Property="Template">
       <ControlTemplate>
         <Border Name="PART_RootBorder"
@@ -118,6 +119,10 @@
       <Setter Property="IsVisible" Value="False" />
     </Style>
 
+    <Style Selector="^ /template/ ContentPresenter#OffContentPresenter">
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource MaterialPaperBrush}" />
+    </Style>
+
     <Style Selector="^ /template/ Border#Thumb">
       <Setter Property="Background"
               Value="{Binding RelativeSource={RelativeSource TemplatedParent}, 
@@ -134,6 +139,11 @@
 
     <Style Selector="^:checked /template/ ContentPresenter#OffContentPresenter">
       <Setter Property="IsVisible" Value="False" />
+    </Style>
+
+    <Style Selector="^:checked /template/ ContentPresenter#OnContentPresenter">
+      <Setter Property="IsVisible" Value="True" />
+      <Setter Property="TextElement.Foreground" Value="{DynamicResource MaterialPrimaryMidForegroundBrush}" />
     </Style>
 
     <Style Selector="^:checked /template/ Border#Thumb">
