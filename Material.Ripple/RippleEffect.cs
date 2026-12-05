@@ -87,9 +87,13 @@ namespace Material.Ripple {
             if (_pointers != 0)
                 return;
 
+            var rippleFill = RippleFill;
+            if (rippleFill is null)
+                return;
+
             Interlocked.Increment(ref _pointers);
 
-            var r = CreateRipple(x, y, RaiseRippleCenter);
+            var r = CreateRipple(x, y, RaiseRippleCenter, rippleFill);
             _last = r;
 
             // Attach ripple instance to canvas
@@ -156,7 +160,7 @@ namespace Material.Ripple {
             }, Ripple.Duration, DispatcherPriority.Render);
         }
 
-        private CompositionCustomVisual CreateRipple(double x, double y, bool center) {
+        private CompositionCustomVisual CreateRipple(double x, double y, bool center, IBrush rippleFill) {
             var w = Bounds.Width;
             var h = Bounds.Height;
             var t = UseTransitions;
@@ -167,7 +171,7 @@ namespace Material.Ripple {
             }
 
             var handler = new RippleHandler(
-                RippleFill.ToImmutable(),
+                rippleFill.ToImmutable(),
                 Ripple.Easing,
                 Ripple.Duration,
                 TimeSpan.FromSeconds(FadeOutDuration),
@@ -194,11 +198,11 @@ namespace Material.Ripple {
 
         #region Styled properties
 
-        public static readonly StyledProperty<IBrush> RippleFillProperty =
-            AvaloniaProperty.Register<RippleEffect, IBrush>(nameof(RippleFill),
+        public static readonly StyledProperty<IBrush?> RippleFillProperty =
+            AvaloniaProperty.Register<RippleEffect, IBrush?>(nameof(RippleFill),
                 inherits: true, defaultValue: Brushes.White);
 
-        public IBrush RippleFill {
+        public IBrush? RippleFill {
             get => GetValue(RippleFillProperty);
             set => SetValue(RippleFillProperty, value);
         }
