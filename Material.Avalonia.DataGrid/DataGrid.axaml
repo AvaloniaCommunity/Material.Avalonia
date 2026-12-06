@@ -1,7 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:ripple="clr-namespace:Material.Ripple;assembly=Material.Ripple"
-                    xmlns:collections="clr-namespace:Avalonia.Collections;assembly=Avalonia.Controls.DataGrid">
+                    xmlns:ripple="clr-namespace:Material.Ripple;assembly=Material.Ripple">
   <!--TODO: Validation and Focus-->
 
   <Thickness x:Key="DataGridTextColumnCellTextBlockMargin">0</Thickness>
@@ -282,20 +281,22 @@
             </DataGridRowsPresenter>
             <Rectangle Name="PART_BottomRightCorner" Fill="{DynamicResource ThemeControlMidHighBrush}" Grid.Column="2" Grid.Row="2" />
             <Rectangle Name="BottomLeftCorner" Fill="{DynamicResource ThemeControlMidHighBrush}" Grid.Row="2" Grid.ColumnSpan="2" />
-            <ScrollBar Name="PART_VerticalScrollbar" Orientation="Vertical" 
+            <ScrollBar Name="PART_VerticalScrollbar" Orientation="Vertical"
+                       Width="{DynamicResource ScrollBarThickness}"
                        Grid.Column="2" Grid.Row="1" />
 
             <Grid Grid.Column="1" Grid.Row="2"
                   ColumnDefinitions="Auto,*">
               <Rectangle Name="PART_FrozenColumnScrollBarSpacer" />
               <ScrollBar Name="PART_HorizontalScrollbar" Orientation="Horizontal"
-                         Grid.Column="1"/>
+                         Height="{DynamicResource ScrollBarThickness}"
+                         Grid.Column="1" />
             </Grid>
           </Grid>
         </Border>
       </ControlTemplate>
     </Setter>
-    
+
     <Style Selector="^ /template/ DataGridRowsPresenter#PART_RowsPresenter">
       <Setter Property="Grid.RowSpan" Value="2" />
       <Setter Property="Grid.ColumnSpan" Value="3" />
